@@ -1,0 +1,259 @@
+{
+  "cases": [
+    {
+      "case": "gate_single_asset_vault_off",
+      "detail": "result=gate_rejected effects=",
+      "pass": true
+    },
+    {
+      "case": "gate_single_on_data_update",
+      "detail": "result=tesSUCCESS effects=set_vault_data,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "extra_domain_present_domain_feature_off",
+      "detail": "result=extra_feature_rejected effects=",
+      "pass": true
+    },
+    {
+      "case": "extra_domain_present_domain_feature_on",
+      "detail": "result=tesSUCCESS effects=set_issuance_domain,update_issuance,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "extra_no_domain_domain_feature_off_ok",
+      "detail": "result=tesSUCCESS effects=set_vault_data,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "extra_gate_order_single_before_domain_feature",
+      "detail": "result=gate_rejected effects=",
+      "pass": true
+    },
+    {
+      "case": "flags_universal_bits_ok",
+      "detail": "result=tesSUCCESS effects=set_vault_data,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "flags_vault_private_bit_rejected",
+      "detail": "result=temINVALID_FLAG effects=",
+      "pass": true
+    },
+    {
+      "case": "flags_arbitrary_bit_rejected",
+      "detail": "result=temINVALID_FLAG effects=",
+      "pass": true
+    },
+    {
+      "case": "preflight_zero_vault_id",
+      "detail": "result=temMALFORMED effects=",
+      "pass": true
+    },
+    {
+      "case": "preflight_zero_vault_id_beats_bad_data",
+      "detail": "result=temMALFORMED effects=",
+      "pass": true
+    },
+    {
+      "case": "preflight_data_empty",
+      "detail": "result=temMALFORMED effects=",
+      "pass": true
+    },
+    {
+      "case": "preflight_data_len_1_ok",
+      "detail": "result=tesSUCCESS effects=set_vault_data,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "preflight_data_len_256_ok",
+      "detail": "result=tesSUCCESS effects=set_vault_data,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "preflight_data_len_257_rejected",
+      "detail": "result=temMALFORMED effects=",
+      "pass": true
+    },
+    {
+      "case": "preflight_data_absent_assets_max_only",
+      "detail": "result=tesSUCCESS effects=set_vault_assets_maximum,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "preflight_assets_max_negative",
+      "detail": "result=temMALFORMED effects=",
+      "pass": true
+    },
+    {
+      "case": "preflight_assets_max_zero_ok",
+      "detail": "result=tesSUCCESS effects=set_vault_assets_maximum,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "preflight_assets_max_positive_ok",
+      "detail": "result=tesSUCCESS effects=set_vault_assets_maximum,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "preflight_nothing_updated",
+      "detail": "result=temMALFORMED effects=",
+      "pass": true
+    },
+    {
+      "case": "preflight_domain_only_counts_as_update",
+      "detail": "result=tesSUCCESS effects=set_issuance_domain,update_issuance,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "preflight_bad_data_beats_negative_assets_max",
+      "detail": "result=temMALFORMED effects=",
+      "pass": true
+    },
+    {
+      "case": "preflight_negative_assets_max_beats_nothing_check",
+      "detail": "result=temMALFORMED effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_vault_missing",
+      "detail": "result=tecNO_ENTRY effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_vault_missing_beats_non_owner",
+      "detail": "result=tecNO_ENTRY effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_non_owner",
+      "detail": "result=tecNO_PERMISSION effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_non_owner_beats_missing_issuance",
+      "detail": "result=tecNO_PERMISSION effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issuance_missing",
+      "detail": "result=tefINTERNAL effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_issuance_missing_without_domain",
+      "detail": "result=tefINTERNAL effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_vault_not_private",
+      "detail": "result=tecNO_PERMISSION effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_zero_vault_not_private",
+      "detail": "result=tecNO_PERMISSION effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_nonzero_missing",
+      "detail": "result=tecOBJECT_NOT_FOUND effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_zero_skips_domain_lookup",
+      "detail": "result=tesSUCCESS effects=remove_issuance_domain,update_issuance,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_issuance_not_require_auth",
+      "detail": "result=tefINTERNAL effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_zero_still_checks_require_auth",
+      "detail": "result=tefINTERNAL effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_domain_skips_private_and_auth_checks",
+      "detail": "result=tesSUCCESS effects=set_vault_data,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "preclaim_not_private_beats_missing_domain",
+      "detail": "result=tecNO_PERMISSION effects=",
+      "pass": true
+    },
+    {
+      "case": "preclaim_missing_domain_beats_require_auth",
+      "detail": "result=tecOBJECT_NOT_FOUND effects=",
+      "pass": true
+    },
+    {
+      "case": "apply_vault_peek_missing",
+      "detail": "result=tefINTERNAL effects=",
+      "pass": true
+    },
+    {
+      "case": "apply_issuance_peek_missing",
+      "detail": "result=tefINTERNAL effects=",
+      "pass": true
+    },
+    {
+      "case": "apply_assets_max_below_total",
+      "detail": "result=tecLIMIT_EXCEEDED effects=",
+      "pass": true
+    },
+    {
+      "case": "apply_assets_max_equal_total_ok",
+      "detail": "result=tesSUCCESS effects=set_vault_assets_maximum,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "apply_assets_max_above_total_ok",
+      "detail": "result=tesSUCCESS effects=set_vault_assets_maximum,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "apply_assets_max_zero_bypasses_total",
+      "detail": "result=tesSUCCESS effects=set_vault_assets_maximum,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "apply_limit_failure_after_data_assignment_no_updates",
+      "detail": "result=tecLIMIT_EXCEEDED effects=set_vault_data",
+      "pass": true
+    },
+    {
+      "case": "apply_domain_set_effect_order",
+      "detail": "result=tesSUCCESS effects=set_vault_data,set_issuance_domain,update_issuance,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "apply_domain_zero_remove_present",
+      "detail": "result=tesSUCCESS effects=remove_issuance_domain,update_issuance,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "apply_domain_zero_remove_absent_still_updates_issuance",
+      "detail": "result=tesSUCCESS effects=update_issuance,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "apply_all_three_fields_effect_order",
+      "detail": "result=tesSUCCESS effects=set_vault_data,set_vault_assets_maximum,set_issuance_domain,update_issuance,update_vault,associate_asset",
+      "pass": true
+    },
+    {
+      "case": "negative_space_never_touches_assets_total_or_owner",
+      "detail": "result=tesSUCCESS effects=set_vault_data,set_vault_assets_maximum,set_issuance_domain,update_issuance,update_vault,associate_asset",
+      "pass": true
+    }
+  ],
+  "digest": "42fc0efa0cc7088d963f3c8e8c008fe55b1096068c3860c698efb14dacbfaf22",
+  "overall_pass": true,
+  "passed": 50,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 50
+}
