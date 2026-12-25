@@ -1,4 +1,4 @@
 # CI evidence
 Evidence: evidence/2026-12-26-vaultset/ at upstream pin 0085a1ff885d6a446369cf73a4430f75af22be55; workflows: .github/workflows/ci.yml, .github/workflows/tamper-abort.yml.
 Local verification: local commit afa9c352987388b0038d05fbde40539ae2164999; harness 50/50, digest 42fc0efa0cc7088d963f3c8e8c008fe55b1096068c3860c698efb14dacbfaf22; clean-clone JSON byte-identical; manifest 7 files pass; one-byte tamper of REPORT.md FAILED with exit 1; upstream pin script checks anchors only at the pinned commit.
-Hosted verification: PLACEHOLDER — repository, hosted commit, evidence CI run, and tamper-abort run to be filled in after push.
+Hosted verification: repository https://github.com/araupooo/postfiatd-vaultset-evidence at commit `c76afadf36688697db77fca337c7e8901e0c7f5e`; evidence CI run 51827073887 Success https://github.com/araupooo/postfiatd-vaultset-evidence/actions/runs/51827073887; tamper-abort run 51827486667 Failure (expected) https://github.com/araupooo/postfiatd-vaultset-evidence/actions/runs/51827486667. This archive update itself is verified by the final-commit CI run cited in the submission notes.
